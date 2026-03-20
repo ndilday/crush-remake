@@ -1,0 +1,44 @@
+[gd_scene format=3 uid="uid://dwc7g2cqguq2s"]
+
+[ext_resource type="Script" uid="uid://bp04rjfyrmt1r" path="res://Scripts/UI/HUD.cs" id="1_7wqu8"]
+[ext_resource type="PackedScene" uid="uid://cmcba4qs6c6ej" path="res://Scenes/UI/score_panel.tscn" id="2_fqivn"]
+[ext_resource type="PackedScene" uid="uid://bligykn1tpdam" path="res://Scenes/UI/turn_indicator.tscn" id="3_qdh5o"]
+[ext_resource type="PackedScene" uid="uid://c5hxhqddsd7eh" path="res://Scenes/UI/unit_info_panel.tscn" id="4_cna6x"]
+[ext_resource type="PackedScene" uid="uid://xlb5e1gk1tpc" path="res://Scenes/UI/action_menu_panel.tscn" id="5_am52h"]
+[ext_resource type="PackedScene" uid="uid://cs2ktshsvg7d0" path="res://Scenes/UI/dodge_prompt_panel.tscn" id="6_yttkt"]
+[ext_resource type="PackedScene" uid="uid://djktne25mawi0" path="res://Scenes/UI/check_result_panel.tscn" id="7_mt778"]
+[ext_resource type="PackedScene" uid="uid://cwvab5wte2lns" path="res://Scenes/UI/combat_log_panel.tscn" id="8_8km2t"]
+
+[node name="HUD" type="CanvasLayer" unique_id=132503446 node_paths=PackedStringArray("ActionMenu", "UnitInfo", "ScoreDisplay", "DodgePrompt", "CheckResult", "CombatLog", "TurnIndicator")]
+layer = 10
+script = ExtResource("1_7wqu8")
+ActionMenu = NodePath("ActionMenuPanel")
+UnitInfo = NodePath("UnitInfoPanel")
+ScoreDisplay = NodePath("ScorePanel")
+DodgePrompt = NodePath("DodgePromptPanel")
+CheckResult = NodePath("CheckResultPanel")
+CombatLog = NodePath("CombatLogPanel")
+TurnIndicator = NodePath("TurnIndicator")
+
+[node name="ScorePanel" parent="." unique_id=230691613 instance=ExtResource("2_fqivn")]
+
+[node name="TurnIndicator" parent="." unique_id=1372030619 instance=ExtResource("3_qdh5o")]
+
+[node name="UnitInfoPanel" parent="." unique_id=490506927 instance=ExtResource("4_cna6x")]
+
+[node name="ActionMenuPanel" parent="." unique_id=1339001781 instance=ExtResource("5_am52h")]
+
+[node name="DodgePromptPanel" parent="." unique_id=1116711591 instance=ExtResource("6_yttkt")]
+
+[node name="CheckResultPanel" parent="." unique_id=2048693665 instance=ExtResource("7_mt778")]
+anchors_preset = 0
+anchor_left = 0.0
+anchor_top = 0.0
+anchor_right = 0.0
+anchor_bottom = 0.0
+offset_left = 0.0
+offset_top = 355.0
+offset_right = 40.0
+offset_bottom = 648.0
+
+[node name="CombatLogPanel" parent="." unique_id=78745632 instance=ExtResource("8_8km2t")]

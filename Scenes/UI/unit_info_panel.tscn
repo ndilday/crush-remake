@@ -1,0 +1,91 @@
+[gd_scene format=3 uid="uid://c5hxhqddsd7eh"]
+
+[ext_resource type="Script" uid="uid://buqlnu7jnmjck" path="res://Scripts/UI/UnitInfoPanel.cs" id="1_2dhg7"]
+
+[node name="UnitInfoPanel" type="PanelContainer" unique_id=490506927 node_paths=PackedStringArray("PlayerNameLabel", "SpeciesLabel", "APLabel", "StatusLabel", "CHLabel", "STLabel", "TGLabel", "RFLabel", "JPLabel", "HDLabel", "DGLabel")]
+anchors_preset = 2
+anchor_top = 1.0
+anchor_bottom = 1.0
+offset_top = -293.0
+offset_right = 40.0
+grow_vertical = 0
+script = ExtResource("1_2dhg7")
+PlayerNameLabel = NodePath("VBoxContainer/PlayerNameLabel")
+SpeciesLabel = NodePath("VBoxContainer/SpeciesLabel")
+APLabel = NodePath("VBoxContainer/APLabel")
+StatusLabel = NodePath("VBoxContainer/StatusLabel")
+CHLabel = NodePath("VBoxContainer/GridContainer/CHLabel")
+STLabel = NodePath("VBoxContainer/GridContainer/STLabel")
+TGLabel = NodePath("VBoxContainer/GridContainer/TGLabel")
+RFLabel = NodePath("VBoxContainer/GridContainer/RFLabel")
+JPLabel = NodePath("VBoxContainer/GridContainer/JPLabel")
+HDLabel = NodePath("VBoxContainer/GridContainer/HDLabel")
+DGLabel = NodePath("VBoxContainer/GridContainer/DGLabel")
+
+[node name="VBoxContainer" type="VBoxContainer" parent="." unique_id=377498079]
+layout_mode = 2
+
+[node name="PlayerNameLabel" type="Label" parent="VBoxContainer" unique_id=1235400475]
+layout_mode = 2
+
+[node name="SpeciesLabel" type="Label" parent="VBoxContainer" unique_id=147850184]
+layout_mode = 2
+
+[node name="APLabel" type="Label" parent="VBoxContainer" unique_id=1411680865]
+layout_mode = 2
+
+[node name="StatusLabel" type="Label" parent="VBoxContainer" unique_id=184601319]
+layout_mode = 2
+
+[node name="GridContainer" type="GridContainer" parent="VBoxContainer" unique_id=1666165573]
+layout_mode = 2
+columns = 2
+
+[node name="Label" type="Label" parent="VBoxContainer/GridContainer" unique_id=1872476097]
+layout_mode = 2
+text = "CH"
+
+[node name="CHLabel" type="Label" parent="VBoxContainer/GridContainer" unique_id=351826649]
+layout_mode = 2
+
+[node name="Label3" type="Label" parent="VBoxContainer/GridContainer" unique_id=1234139551]
+layout_mode = 2
+text = "ST"
+
+[node name="STLabel" type="Label" parent="VBoxContainer/GridContainer" unique_id=784892877]
+layout_mode = 2
+
+[node name="Label5" type="Label" parent="VBoxContainer/GridContainer" unique_id=1766565387]
+layout_mode = 2
+text = "TG"
+
+[node name="TGLabel" type="Label" parent="VBoxContainer/GridContainer" unique_id=2004020446]
+layout_mode = 2
+
+[node name="Label7" type="Label" parent="VBoxContainer/GridContainer" unique_id=1891514868]
+layout_mode = 2
+text = "RF"
+
+[node name="RFLabel" type="Label" parent="VBoxContainer/GridContainer" unique_id=2107124124]
+layout_mode = 2
+
+[node name="Label9" type="Label" parent="VBoxContainer/GridContainer" unique_id=497713307]
+layout_mode = 2
+text = "JP"
+
+[node name="JPLabel" type="Label" parent="VBoxContainer/GridContainer" unique_id=939522547]
+layout_mode = 2
+
+[node name="Label11" type="Label" parent="VBoxContainer/GridContainer" unique_id=1523321420]
+layout_mode = 2
+text = "HD"
+
+[node name="HDLabel" type="Label" parent="VBoxContainer/GridContainer" unique_id=236312530]
+layout_mode = 2
+
+[node name="Label13" type="Label" parent="VBoxContainer/GridContainer" unique_id=1187050173]
+layout_mode = 2
+text = "DG"
+
+[node name="DGLabel" type="Label" parent="VBoxContainer/GridContainer" unique_id=1407276247]
+layout_mode = 2

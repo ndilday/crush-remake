@@ -1,0 +1,24 @@
+[gd_scene format=3 uid="uid://cwvab5wte2lns"]
+
+[ext_resource type="Script" uid="uid://mjp22ldugxko" path="res://Scripts/UI/CombatLogPanel.cs" id="1_f3gek"]
+
+[node name="CombatLogPanel" type="PanelContainer" unique_id=78745632 node_paths=PackedStringArray("LogLabel", "Scroll")]
+anchors_preset = 2
+anchor_top = 1.0
+anchor_bottom = 1.0
+offset_top = -40.0
+offset_right = 40.0
+offset_bottom = 160.0
+grow_vertical = 0
+script = ExtResource("1_f3gek")
+LogLabel = NodePath("ScrollContainer/RichTextLabel")
+Scroll = NodePath("ScrollContainer")
+
+[node name="ScrollContainer" type="ScrollContainer" parent="." unique_id=506672174]
+layout_mode = 2
+vertical_scroll_mode = 2
+
+[node name="RichTextLabel" type="RichTextLabel" parent="ScrollContainer" unique_id=1151099345]
+layout_mode = 2
+bbcode_enabled = true
+fit_content = true

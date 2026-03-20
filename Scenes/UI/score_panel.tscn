@@ -1,0 +1,35 @@
+[gd_scene format=3 uid="uid://cmcba4qs6c6ej"]
+
+[ext_resource type="Script" uid="uid://cl721e2ckgjtx" path="res://Scripts/UI/ScorePanel.cs" id="1_wxc7k"]
+
+[node name="ScorePanel" type="PanelContainer" unique_id=230691613 node_paths=PackedStringArray("RoundLabel", "Team0Label", "Team1Label", "Team2Label")]
+anchors_preset = 1
+anchor_left = 1.0
+anchor_right = 1.0
+offset_left = -126.0
+offset_bottom = 104.0
+grow_horizontal = 0
+script = ExtResource("1_wxc7k")
+RoundLabel = NodePath("VBoxContainer/RoundLabel")
+Team0Label = NodePath("VBoxContainer/Team0Label")
+Team1Label = NodePath("VBoxContainer/Team1Label")
+Team2Label = NodePath("VBoxContainer/Team2Label")
+
+[node name="VBoxContainer" type="VBoxContainer" parent="." unique_id=788464070]
+layout_mode = 2
+
+[node name="RoundLabel" type="Label" parent="VBoxContainer" unique_id=321657356]
+layout_mode = 2
+text = "Round 1"
+
+[node name="Team0Label" type="Label" parent="VBoxContainer" unique_id=1798875406]
+layout_mode = 2
+text = "Team Alpha: 0"
+
+[node name="Team1Label" type="Label" parent="VBoxContainer" unique_id=1197296995]
+layout_mode = 2
+text = "Team Beta: 0"
+
+[node name="Team2Label" type="Label" parent="VBoxContainer" unique_id=1059577528]
+layout_mode = 2
+text = "Team Gamma: 0"

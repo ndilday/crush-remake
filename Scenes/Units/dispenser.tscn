@@ -1,0 +1,42 @@
+[gd_scene format=3 uid="uid://bn8kxb70feof3"]
+
+[ext_resource type="Script" uid="uid://cpy07pjltnmex" path="res://Scripts/Arena/Dispenser.cs" id="1_h2k6f"]
+[ext_resource type="Texture2D" uid="uid://oq62bavkv67r" path="res://Assets/Sprites/scifitiles-sheet.png" id="2_m03g5"]
+
+[sub_resource type="Animation" id="Animation_niahc"]
+resource_name = "idle"
+
+[sub_resource type="Animation" id="Animation_gc0qb"]
+resource_name = "open_ball"
+
+[sub_resource type="Animation" id="Animation_ibbhu"]
+resource_name = "open_trap"
+
+[sub_resource type="Animation" id="Animation_ija8v"]
+resource_name = "opened"
+
+[sub_resource type="AnimationLibrary" id="AnimationLibrary_pm083"]
+_data = {
+&"idle": SubResource("Animation_niahc"),
+&"open_ball": SubResource("Animation_gc0qb"),
+&"open_trap": SubResource("Animation_ibbhu"),
+&"opened": SubResource("Animation_ija8v")
+}
+
+[node name="Dispenser" type="Node2D" unique_id=1510041565 node_paths=PackedStringArray("AnimationPlayer", "AudioPlayer") groups=["dispensers"]]
+script = ExtResource("1_h2k6f")
+AnimationPlayer = NodePath("AnimationPlayer")
+AudioPlayer = NodePath("AudioStreamPlayer2D")
+
+[node name="Sprite2D" type="Sprite2D" parent="." unique_id=56223276]
+texture = ExtResource("2_m03g5")
+hframes = 14
+vframes = 6
+frame = 2
+
+[node name="AnimationPlayer" type="AnimationPlayer" parent="." unique_id=697450217]
+libraries/ = SubResource("AnimationLibrary_pm083")
+
+[node name="AudioStreamPlayer2D" type="AudioStreamPlayer2D" parent="." unique_id=1711858509]
+
+[connection signal="animation_finished" from="AnimationPlayer" to="." method="OnAnimationFinished"]

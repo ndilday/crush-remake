@@ -1,0 +1,198 @@
+[gd_scene format=4 uid="uid://jq0fbdbg0yy1"]
+
+[ext_resource type="Script" uid="uid://c82xpndn0e1o1" path="res://Scripts/Arena/Arena.cs" id="1_vgwd8"]
+[ext_resource type="Texture2D" uid="uid://oq62bavkv67r" path="res://Assets/Sprites/scifitiles-sheet.png" id="2_xt8pn"]
+[ext_resource type="Script" uid="uid://dimfujumsfl8i" path="res://Scripts/Core/GameManager.cs" id="3_pa1tb"]
+[ext_resource type="Script" uid="uid://bkyey0si86uu8" path="res://Scripts/Core/TurnManager.cs" id="4_nmnh2"]
+[ext_resource type="Script" uid="uid://bbt40f8k3fib8" path="res://Scripts/Core/BallManager.cs" id="5_87vak"]
+[ext_resource type="Script" uid="uid://borr5t6hm7rgt" path="res://Scripts/Arena/ArenaInputLayer.cs" id="6_vgng5"]
+[ext_resource type="PackedScene" uid="uid://be7hwnwbyn45u" path="res://Scenes/Units/goal_zone.tscn" id="7_wbi20"]
+[ext_resource type="PackedScene" uid="uid://bn8kxb70feof3" path="res://Scenes/Units/dispenser.tscn" id="8_lrmtw"]
+[ext_resource type="Script" uid="uid://cnxhgkbarvj4k" path="res://Scripts/Input/PlayerInputHandler.cs" id="9_yq4an"]
+[ext_resource type="PackedScene" uid="uid://dwc7g2cqguq2s" path="res://Scenes/UI/hud.tscn" id="10_dd8dv"]
+
+[sub_resource type="TileSetAtlasSource" id="TileSetAtlasSource_d81lm"]
+texture = ExtResource("2_xt8pn")
+texture_region_size = Vector2i(32, 32)
+0:0/0 = 0
+1:0/0 = 0
+2:0/0 = 0
+3:0/0 = 0
+4:0/0 = 0
+5:0/0 = 0
+6:0/0 = 0
+7:0/0 = 0
+8:0/0 = 0
+9:0/0 = 0
+10:0/0 = 0
+11:0/0 = 0
+12:0/0 = 0
+13:0/0 = 0
+0:1/0 = 0
+1:1/0 = 0
+2:1/0 = 0
+3:1/0 = 0
+4:1/0 = 0
+5:1/0 = 0
+6:1/0 = 0
+7:1/0 = 0
+8:1/0 = 0
+9:1/0 = 0
+10:1/0 = 0
+11:1/0 = 0
+12:1/0 = 0
+13:1/0 = 0
+0:2/0 = 0
+0:2/0/custom_data_0 = true
+1:2/0 = 0
+1:2/0/custom_data_0 = true
+2:2/0 = 0
+2:2/0/custom_data_0 = true
+3:2/0 = 0
+4:2/0 = 0
+5:2/0 = 0
+6:2/0 = 0
+7:2/0 = 0
+8:2/0 = 0
+9:2/0 = 0
+10:2/0 = 0
+11:2/0 = 0
+12:2/0 = 0
+13:2/0 = 0
+0:3/0 = 0
+0:3/0/custom_data_0 = true
+1:3/0 = 0
+2:3/0 = 0
+3:3/0 = 0
+4:3/0 = 0
+5:3/0 = 0
+6:3/0 = 0
+7:3/0 = 0
+8:3/0 = 0
+9:3/0 = 0
+10:3/0 = 0
+11:3/0 = 0
+12:3/0 = 0
+13:3/0 = 0
+0:4/0 = 0
+1:4/0 = 0
+2:4/0 = 0
+3:4/0 = 0
+8:4/0 = 0
+9:4/0 = 0
+10:4/0 = 0
+11:4/0 = 0
+0:5/0 = 0
+1:5/0 = 0
+2:5/0 = 0
+3:5/0 = 0
+4:5/0 = 0
+5:5/0 = 0
+6:5/0 = 0
+7:5/0 = 0
+8:5/0 = 0
+9:5/0 = 0
+10:5/0 = 0
+11:5/0 = 0
+6:4/0 = 0
+5:4/0 = 0
+4:4/0 = 0
+7:4/0 = 0
+
+[sub_resource type="TileSet" id="TileSet_td7dw"]
+tile_size = Vector2i(32, 32)
+custom_data_layer_0/name = "obstacle"
+custom_data_layer_0/type = 1
+sources/0 = SubResource("TileSetAtlasSource_d81lm")
+
+[node name="Arena" type="Node2D" unique_id=1375111188]
+script = ExtResource("1_vgwd8")
+
+[node name="TileMapLayer" type="TileMapLayer" parent="." unique_id=380538415]
+tile_map_data = PackedByteArray("AAADAAIAAAAGAAEAAAADAAMAAAAGAAEAAAADAAQAAAAGAAEAAAADAAUAAAAGAAEAAAADAAYAAAAGAAEAAAADAAcAAAAGAAEAAAADAAgAAAAGAAEAAAADAAkAAAAGAAEAAAADAAoAAAAGAAEAAAADAAsAAAAGAAEAAAADAAwAAAAGAAEAAAADAA0AAAAGAAEAAAADAA4AAAAGAAEAAAADAA8AAAAGAAEAAAADABAAAAAGAAEAAAAEABAAAAAGAAEAAAAFABAAAAAGAAEAAAAGABAAAAAGAAEAAAAHABAAAAAGAAEAAAAIABAAAAAGAAEAAAAJABAAAAAGAAEAAAAKABAAAAAGAAEAAAALABAAAAAGAAEAAAAMABAAAAAGAAEAAAANABAAAAAGAAEAAAAOABAAAAAGAAEAAAAPABAAAAAGAAEAAAAQABAAAAAGAAEAAAARABAAAAAGAAEAAAAEAAIAAAAGAAEAAAAFAAIAAAAGAAEAAAAGAAIAAAAGAAEAAAAHAAIAAAAGAAEAAAAIAAIAAAAGAAEAAAAJAAIAAAAGAAEAAAAKAAIAAAAGAAEAAAALAAIAAAAGAAEAAAAMAAIAAAAGAAEAAAANAAIAAAAGAAEAAAAOAAIAAAAGAAEAAAAPAAIAAAAGAAEAAAAQAAIAAAAGAAEAAAAQAAMAAAAGAAEAAAAQAAQAAAAGAAEAAAAQAAUAAAAGAAEAAAAQAAYAAAAGAAEAAAAQAAcAAAAGAAEAAAAQAAgAAAAGAAEAAAAQAAkAAAAGAAEAAAAQAAoAAAAGAAEAAAAQAAsAAAAGAAEAAAAQAAwAAAAGAAEAAAARAA8AAAAGAAEAAAARAA4AAAAGAAEAAAARAAIAAAAGAAEAAAARAAMAAAAGAAEAAAARAAQAAAAGAAEAAAARAAUAAAAGAAEAAAARAAYAAAAGAAEAAAARAAcAAAAGAAEAAAARAAgAAAAGAAEAAAARAAkAAAAGAAEAAAARAAoAAAAGAAEAAAARAAsAAAAGAAEAAAARAAwAAAAGAAEAAAARAA0AAAAGAAEAAAAQAA0AAAAGAAEAAAAQAA8AAAAGAAEAAAAEAAMAAAAGAAEAAAAEAAQAAAAGAAEAAAAEAAUAAAAGAAEAAAAEAAYAAAAGAAEAAAAEAAcAAAAGAAEAAAAEAAgAAAAGAAEAAAAEAAkAAAAGAAEAAAAEAAoAAAAGAAEAAAAEAAsAAAAGAAEAAAAEAAwAAAAGAAEAAAAEAA0AAAAGAAEAAAAEAA4AAAAGAAEAAAAEAA8AAAAGAAEAAAAJAAgAAAAGAAEAAAAKAAgAAAAGAAEAAAALAAgAAAAGAAEAAAALAAkAAAAGAAEAAAALAAoAAAAGAAEAAAAJAAoAAAAGAAEAAAAKAAoAAAAGAAEAAAAJAAkAAAAGAAEAAAAKAAkAAAAGAAEAAAAIAAkAAAAGAAEAAAAHAAkAAAAGAAEAAAAGAAkAAAAGAAEAAAAFAAkAAAAGAAEAAAAFAAgAAAAGAAEAAAAFAAMAAAAGAAEAAAAGAAMAAAAGAAEAAAAHAAMAAAAGAAEAAAAIAAMAAAAGAAEAAAAJAAMAAAAGAAEAAAAKAAMAAAAGAAEAAAALAAMAAAAGAAEAAAAMAAMAAAAGAAEAAAANAAMAAAAGAAEAAAAOAAMAAAAGAAEAAAAPAAMAAAAGAAEAAAAKAAQAAAAGAAEAAAAKAAUAAAAGAAEAAAAKAAYAAAAGAAEAAAAKAAcAAAAGAAEAAAAMAAkAAAAGAAEAAAANAAkAAAAGAAEAAAAOAAkAAAAGAAEAAAAPAAkAAAAGAAEAAAAPAAgAAAAGAAEAAAAPAAoAAAAGAAEAAAAPAA8AAAAGAAEAAAAOAA8AAAAGAAEAAAANAA8AAAAGAAEAAAAMAA8AAAAGAAEAAAALAA8AAAAGAAEAAAAKAA8AAAAGAAEAAAAJAA8AAAAGAAEAAAAIAA8AAAAGAAEAAAAHAA8AAAAGAAEAAAAGAA8AAAAGAAEAAAAFAA8AAAAGAAEAAAAKAAsAAAAGAAEAAAAKAAwAAAAGAAEAAAAKAA0AAAAGAAEAAAAKAA4AAAAGAAEAAAAJAA4AAAAGAAEAAAAFAAoAAAAGAAEAAAALAA4AAAAGAAEAAAALAAQAAAAGAAEAAAAJAAQAAAAGAAEAAAAQAA4AAAAGAAEAAAA=")
+tile_set = SubResource("TileSet_td7dw")
+
+[node name="ArenaGrid" type="Node2D" parent="." unique_id=1877556906]
+
+[node name="GameManager" type="Node" parent="." unique_id=1122270573]
+script = ExtResource("3_pa1tb")
+
+[node name="TurnManager" type="Node" parent="." unique_id=1599297882]
+script = ExtResource("4_nmnh2")
+
+[node name="BallManager" type="Node" parent="." unique_id=129241548]
+script = ExtResource("5_87vak")
+
+[node name="ArenaInputLayer" type="Node2D" parent="." unique_id=2026009998]
+script = ExtResource("6_vgng5")
+
+[node name="GoalZone" parent="." unique_id=1099501414 instance=ExtResource("7_wbi20")]
+visible = true
+position = Vector2(528, 496)
+TileSize = Vector2i(32, 32)
+
+[node name="Dispenser" parent="." unique_id=1510041565 instance=ExtResource("8_lrmtw")]
+position = Vector2(304, 272)
+GridPosition = Vector2i(15, 15)
+
+[node name="Dispenser2" parent="." unique_id=1034813530 instance=ExtResource("8_lrmtw")]
+position = Vector2(304, 304)
+
+[node name="Dispenser3" parent="." unique_id=581858682 instance=ExtResource("8_lrmtw")]
+position = Vector2(368, 304)
+
+[node name="Dispenser4" parent="." unique_id=2144650376 instance=ExtResource("8_lrmtw")]
+position = Vector2(336, 336)
+
+[node name="Dispenser5" parent="." unique_id=440940548 instance=ExtResource("8_lrmtw")]
+position = Vector2(336, 272)
+
+[node name="Dispenser6" parent="." unique_id=1964259529 instance=ExtResource("8_lrmtw")]
+position = Vector2(368, 336)
+
+[node name="Dispenser7" parent="." unique_id=182057363 instance=ExtResource("8_lrmtw")]
+position = Vector2(304, 336)
+
+[node name="Dispenser8" parent="." unique_id=884516456 instance=ExtResource("8_lrmtw")]
+position = Vector2(368, 272)
+
+[node name="SpawnPoints" type="Node2D" parent="." unique_id=478869936]
+position = Vector2(48, 48)
+
+[node name="Team0" type="Node2D" parent="SpawnPoints" unique_id=371701873]
+
+[node name="Spawn0" type="Node2D" parent="SpawnPoints/Team0" unique_id=1314784119]
+position = Vector2(64, 32)
+
+[node name="Spawn1" type="Node2D" parent="SpawnPoints/Team0" unique_id=978626157]
+position = Vector2(64, 64)
+
+[node name="Spawn2" type="Node2D" parent="SpawnPoints/Team0" unique_id=1666275059]
+position = Vector2(96, 32)
+
+[node name="Team1" type="Node2D" parent="SpawnPoints" unique_id=1695363871]
+
+[node name="Spawn0" type="Node2D" parent="SpawnPoints/Team1" unique_id=1666204815]
+position = Vector2(64, 448)
+
+[node name="Spawn1" type="Node2D" parent="SpawnPoints/Team1" unique_id=2014506798]
+position = Vector2(64, 480)
+
+[node name="Spawn2" type="Node2D" parent="SpawnPoints/Team1" unique_id=1877939394]
+position = Vector2(96, 480)
+
+[node name="Team2" type="Node2D" parent="SpawnPoints" unique_id=630423793]
+
+[node name="Spawn0" type="Node2D" parent="SpawnPoints/Team2" unique_id=1719131340]
+position = Vector2(512, 64)
+
+[node name="Spawn1" type="Node2D" parent="SpawnPoints/Team2" unique_id=900301519]
+position = Vector2(480, 32)
+
+[node name="Spawn2" type="Node2D" parent="SpawnPoints/Team2" unique_id=811792568]
+position = Vector2(512, 32)
+
+[node name="PlayerInputHandler" type="Node" parent="." unique_id=805038418]
+script = ExtResource("9_yq4an")
+
+[node name="HUD" parent="." unique_id=132503446 instance=ExtResource("10_dd8dv")]

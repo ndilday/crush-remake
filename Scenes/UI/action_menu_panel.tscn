@@ -1,0 +1,66 @@
+[gd_scene format=3 uid="uid://xlb5e1gk1tpc"]
+
+[ext_resource type="Script" uid="uid://yfg0l77g5fkw" path="res://Scripts/UI/ActionMenuPanel.cs" id="1_p1enn"]
+
+[node name="ActionMenuPanel" type="PanelContainer" unique_id=1339001781 node_paths=PackedStringArray("MoveButton", "JumpButton", "CheckButton", "ThrowButton", "OpenDispenserButton", "PickUpBallButton", "EndActivationButton", "EndTurnButton", "CancelButton")]
+anchors_preset = 3
+anchor_left = 1.0
+anchor_top = 1.0
+anchor_right = 1.0
+anchor_bottom = 1.0
+offset_left = -132.0
+offset_top = -319.0
+grow_horizontal = 0
+grow_vertical = 0
+script = ExtResource("1_p1enn")
+MoveButton = NodePath("VBoxContainer/MoveButton")
+JumpButton = NodePath("VBoxContainer/JumpButton")
+CheckButton = NodePath("VBoxContainer/CheckButton")
+ThrowButton = NodePath("VBoxContainer/ThrowButton")
+OpenDispenserButton = NodePath("VBoxContainer/OpenDispenserButton")
+PickUpBallButton = NodePath("VBoxContainer/PickUpBalLButton")
+EndActivationButton = NodePath("VBoxContainer/EndActivationButton")
+EndTurnButton = NodePath("VBoxContainer/EndTurnButton")
+CancelButton = NodePath("VBoxContainer/CancelButton")
+
+[node name="VBoxContainer" type="VBoxContainer" parent="." unique_id=1671370112]
+layout_mode = 2
+
+[node name="MoveButton" type="Button" parent="VBoxContainer" unique_id=660938094]
+layout_mode = 2
+text = "Move"
+
+[node name="JumpButton" type="Button" parent="VBoxContainer" unique_id=624414622]
+layout_mode = 2
+text = "Jump"
+
+[node name="CheckButton" type="Button" parent="VBoxContainer" unique_id=1883024727]
+layout_mode = 2
+text = "Check"
+
+[node name="ThrowButton" type="Button" parent="VBoxContainer" unique_id=698422238]
+layout_mode = 2
+text = "Throw"
+
+[node name="OpenDispenserButton" type="Button" parent="VBoxContainer" unique_id=1640075224]
+layout_mode = 2
+text = "Open Dispenser"
+
+[node name="PickUpBalLButton" type="Button" parent="VBoxContainer" unique_id=203812187]
+layout_mode = 2
+text = "Pick Up Ball"
+
+[node name="HSeparator" type="HSeparator" parent="VBoxContainer" unique_id=1036002599]
+layout_mode = 2
+
+[node name="EndActivationButton" type="Button" parent="VBoxContainer" unique_id=1714779287]
+layout_mode = 2
+text = "End Activation"
+
+[node name="EndTurnButton" type="Button" parent="VBoxContainer" unique_id=2032047424]
+layout_mode = 2
+text = "End Turn"
+
+[node name="CancelButton" type="Button" parent="VBoxContainer" unique_id=676453841]
+layout_mode = 2
+text = "Cancel"

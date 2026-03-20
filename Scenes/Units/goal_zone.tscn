@@ -1,0 +1,38 @@
+[gd_scene format=3 uid="uid://be7hwnwbyn45u"]
+
+[ext_resource type="Script" uid="uid://b8ppskqvxsk1n" path="res://Scripts/Arena/GoalZone.cs" id="1_hsnqx"]
+
+[sub_resource type="Animation" id="Animation_k87co"]
+resource_name = "active"
+
+[sub_resource type="Animation" id="Animation_l0f72"]
+resource_name = "hidden"
+
+[sub_resource type="Animation" id="Animation_b635x"]
+resource_name = "reveal"
+
+[sub_resource type="Animation" id="Animation_hyj8b"]
+resource_name = "scored"
+
+[sub_resource type="AnimationLibrary" id="AnimationLibrary_3pgpy"]
+_data = {
+&"active": SubResource("Animation_k87co"),
+&"hidden": SubResource("Animation_l0f72"),
+&"reveal": SubResource("Animation_b635x"),
+&"scored": SubResource("Animation_hyj8b")
+}
+
+[node name="GoalZone" type="Node2D" unique_id=1099501414 node_paths=PackedStringArray("AnimationPlayer", "AudioPlayer")]
+visible = false
+script = ExtResource("1_hsnqx")
+AnimationPlayer = NodePath("AnimationPlayer")
+AudioPlayer = NodePath("AudioStreamPlayer2D")
+
+[node name="Sprite2D" type="Sprite2D" parent="." unique_id=326246602]
+
+[node name="AnimationPlayer" type="AnimationPlayer" parent="." unique_id=160898605]
+libraries/ = SubResource("AnimationLibrary_3pgpy")
+
+[node name="AudioStreamPlayer2D" type="AudioStreamPlayer2D" parent="." unique_id=815705207]
+
+[connection signal="animation_finished" from="AnimationPlayer" to="." method="OnAnimationFinished"]

@@ -1,0 +1,30 @@
+[gd_scene format=3 uid="uid://bligykn1tpdam"]
+
+[ext_resource type="Script" uid="uid://bgvp3dbxbwdsd" path="res://Scripts/UI/TurnIndicator.cs" id="1_urtyo"]
+
+[sub_resource type="Animation" id="Animation_obycj"]
+resource_name = "glash"
+
+[sub_resource type="AnimationLibrary" id="AnimationLibrary_fsux6"]
+_data = {
+&"flash": SubResource("Animation_obycj")
+}
+
+[node name="TurnIndicator" type="PanelContainer" unique_id=1372030619 node_paths=PackedStringArray("TurnLabel", "AnimationPlayer")]
+anchors_preset = 5
+anchor_left = 0.5
+anchor_right = 0.5
+offset_left = -72.0
+offset_right = 72.0
+offset_bottom = 40.0
+grow_horizontal = 2
+script = ExtResource("1_urtyo")
+TurnLabel = NodePath("TurnLabel")
+AnimationPlayer = NodePath("AnimationPlayer")
+
+[node name="TurnLabel" type="Label" parent="." unique_id=1337772114]
+layout_mode = 2
+text = "Team Alpha's Turn"
+
+[node name="AnimationPlayer" type="AnimationPlayer" parent="." unique_id=1356637213]
+libraries/ = SubResource("AnimationLibrary_fsux6")

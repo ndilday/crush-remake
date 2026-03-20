@@ -1,0 +1,58 @@
+[gd_scene format=3 uid="uid://dykgc2sbfusg6"]
+
+[ext_resource type="Script" uid="uid://cn4qr0g7pdfsl" path="res://Scripts/Units/Unit.cs" id="1_vq8ev"]
+[ext_resource type="Texture2D" uid="uid://wyxih5pq3b3i" path="res://Assets/Sprites/Units/Placeholder/unit_carry.png" id="2_fqcdl"]
+[ext_resource type="Texture2D" uid="uid://di1rxh3uowekn" path="res://Assets/Sprites/Units/Placeholder/unit_idle.png" id="3_inn8i"]
+[ext_resource type="Texture2D" uid="uid://bpldy5btlbcjf" path="res://Assets/Sprites/Units/Placeholder/unit_ko.png" id="4_mxgbu"]
+[ext_resource type="Texture2D" uid="uid://jajjvigmh4ta" path="res://Assets/Sprites/Units/Placeholder/unit_prone.png" id="5_frdw3"]
+[ext_resource type="Texture2D" uid="uid://lym2tb8jli8s" path="res://Assets/Sprites/Units/Placeholder/selection_ring.png" id="6_inn8i"]
+
+[sub_resource type="SpriteFrames" id="SpriteFrames_1j174"]
+animations = [{
+"frames": [{
+"duration": 1.0,
+"texture": ExtResource("2_fqcdl")
+}],
+"loop": true,
+"name": &"carry",
+"speed": 1.0
+}, {
+"frames": [{
+"duration": 1.0,
+"texture": ExtResource("3_inn8i")
+}],
+"loop": true,
+"name": &"idle",
+"speed": 1.0
+}, {
+"frames": [{
+"duration": 1.0,
+"texture": ExtResource("4_mxgbu")
+}],
+"loop": true,
+"name": &"ko",
+"speed": 1.0
+}, {
+"frames": [{
+"duration": 1.0,
+"texture": ExtResource("5_frdw3")
+}],
+"loop": true,
+"name": &"prone",
+"speed": 1.0
+}]
+
+[node name="Unit" type="Node2D" unique_id=1138222121 node_paths=PackedStringArray("Sprite", "SelectionRing")]
+script = ExtResource("1_vq8ev")
+Sprite = NodePath("AnimatedSprite2D")
+SelectionRing = NodePath("SelectionRing")
+
+[node name="AnimatedSprite2D" type="AnimatedSprite2D" parent="." unique_id=170536782]
+sprite_frames = SubResource("SpriteFrames_1j174")
+animation = &"carry"
+
+[node name="SelectionRing" type="Node2D" parent="." unique_id=1205744977]
+
+[node name="Sprite2D" type="Sprite2D" parent="SelectionRing" unique_id=374755365]
+z_index = -1
+texture = ExtResource("6_inn8i")
